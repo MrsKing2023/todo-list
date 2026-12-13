@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import TextInputWithLabel from '../../../shared/TextInputWithLabel.jsx';
 import { isValidTodoTitle } from '../../../utils/todoValidation';
+import styles from './TodoListItem.module.css';
 
 function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -23,8 +24,8 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
   }
 
   return (
-    <li>
-      <form onSubmit={handleUpdate}>
+    <li className={styles.item}>
+      <form className={isEditing ? styles.editForm : undefined} onSubmit={handleUpdate} style={{ display: 'contents' }}>
         {isEditing ? (
           <TextInputWithLabel
             elementId={`todoTitle${todo.id}`}
@@ -34,23 +35,29 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
           />
         ) : (
           <>
-            <label>
-              <input
-                type="checkbox"
-                id={`checkbox${todo.id}`}
-                checked={todo.isCompleted}
-                onChange={() => onCompleteTodo(todo.id)}
-              />
-            </label>
-            <span onClick={() => setIsEditing(true)}>{todo.title}</span>
+            <input
+              className={styles.checkbox}
+              type="checkbox"
+              id={`checkbox${todo.id}`}
+              checked={todo.isCompleted}
+              onChange={() => onCompleteTodo(todo.id)}
+              aria-label={`Mark "${todo.title}" as complete`}
+            />
+            <span
+              className={`${styles.title} ${todo.isCompleted ? styles.titleCompleted : ''}`}
+              onClick={() => setIsEditing(true)}
+            >
+              {todo.title}
+            </span>
           </>
         )}
         {isEditing && (
           <>
-            <button type="button" onClick={handleCancel}>
+            <button className={styles.button} type="button" onClick={handleCancel}>
               Cancel
             </button>
             <button
+              className={`${styles.button} ${styles.updateButton}`}
               type="button"
               onClick={handleUpdate}
               disabled={!isValidTodoTitle(workingTitle)}

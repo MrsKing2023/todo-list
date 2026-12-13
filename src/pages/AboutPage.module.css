@@ -1,0 +1,23 @@
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow);
+  }
+  
+  .title {
+    color: var(--color-primary);
+  }
+  
+  .subheading {
+    margin-top: var(--space-lg);
+    color: var(--color-secondary);
+  }
+  
+  .list {
+    padding-left: var(--space-lg);
+    line-height: 1.7;
+  }

@@ -1,0 +1,76 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  
+  .errorBanner,
+  .filterErrorBanner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: var(--color-danger);
+    border-radius: var(--radius);
+    padding: var(--space-sm) var(--space-md);
+  }
+  
+  .errorBanner p,
+  .filterErrorBanner p {
+    margin: 0;
+    flex: 1 1 auto;
+  }
+  
+  .errorBanner button,
+  .filterErrorBanner button {
+    background-color: transparent;
+    border: 1px solid var(--color-danger);
+    color: var(--color-danger);
+    border-radius: var(--radius);
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-sm);
+  }
+  
+  .errorBanner button:hover,
+  .filterErrorBanner button:hover {
+    background-color: var(--color-danger);
+    color: white;
+  }
+  
+  .loading {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+  
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    align-items: flex-end;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+  }
+  
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+  }
+  
+  .pagination button {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-xs) var(--space-md);
+  }
+  
+  .pagination button:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }

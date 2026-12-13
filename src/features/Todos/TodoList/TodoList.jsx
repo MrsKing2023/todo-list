@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import TodoListItem from './TodoListItem.jsx';
+import styles from './TodoList.module.css';
 
 function TodoList({ todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter }) {
   const filteredTodoList = useMemo(() => {
-
     let filteredTodos;
     switch (statusFilter) {
       case 'completed':
@@ -37,9 +37,9 @@ function TodoList({ todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusF
   };
 
   return filteredTodoList.todos.length === 0 ? (
-    <p>{getEmptyMessage()}</p>
+    <p className={styles.emptyMessage}>{getEmptyMessage()}</p>
   ) : (
-    <ul>
+    <ul className={styles.list}>
       {filteredTodoList.todos.map((todo) => (
         <TodoListItem
           key={todo.id}

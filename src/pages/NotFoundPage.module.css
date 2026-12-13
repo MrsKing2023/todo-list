@@ -1,0 +1,23 @@
+.container {
+    max-width: 500px;
+    margin: var(--space-xl) auto;
+    text-align: center;
+    padding: var(--space-lg);
+  }
+  
+  .code {
+    font-size: var(--font-size-2xl);
+    color: var(--color-accent);
+    margin-bottom: 0;
+  }
+  
+  .message {
+    color: var(--color-text-muted);
+  }
+  
+  .links {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
