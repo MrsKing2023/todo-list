@@ -4,8 +4,7 @@ A full-stack todo list application built with React, featuring user authenticati
 
 ## Live Demo
 
-<!-- Add your Vercel URL here once deployed, e.g.: -->
-<!-- [View Live App](https://your-app.vercel.app) -->
+[View Live App](https://todo-list-eta-cyan.vercel.app)
 
 ## Features
 
