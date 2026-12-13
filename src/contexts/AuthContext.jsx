@@ -33,7 +33,7 @@ export function AuthProvider({ children }) {
       } else {
         return {
           success: false,
-          error: `Authentication failed: ${data?.message}`,
+          error: 'Invalid email or password.',
         };
       }
     } catch (error) {

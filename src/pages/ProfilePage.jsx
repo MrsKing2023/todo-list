@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import styles from './ProfilePage.module.css';
 
 function ProfilePage() {
   const { email, token } = useAuth();
@@ -39,7 +40,7 @@ function ProfilePage() {
 
         setTodoStats({ total, completed, active });
       } catch (err) {
-        setError(`Error loading statistics: ${err.message}`);
+        setError('Unable to load statistics right now.');
       } finally {
         setLoading(false);
       }
@@ -54,22 +55,47 @@ function ProfilePage() {
       : 0;
 
   return (
-    <div>
-      <h2>Profile</h2>
-      <p>Email: {email}</p>
-      <p>Status: Logged in</p>
+    <div className={styles.container}>
+      <div className={styles.card}>
+        <h2 className={styles.title}>Profile</h2>
+        <p>Email: {email}</p>
+        <p>Status: Logged in</p>
+      </div>
 
-      <h3>Todo Statistics</h3>
-      {loading && <p>Loading statistics...</p>}
-      {error && <p>{error}</p>}
-      {!loading && !error && (
-        <div>
-          <p>Total todos: {todoStats.total}</p>
-          <p>Completed: {todoStats.completed}</p>
-          <p>Active: {todoStats.active}</p>
-          {todoStats.total > 0 && <p>Completion: {completionPercentage}%</p>}
-        </div>
-      )}
+      <div className={styles.card}>
+        <h3 className={styles.subheading}>Todo Statistics</h3>
+        {loading && <p className={styles.loading}>Loading statistics...</p>}
+        {error && <p className={styles.error}>{error}</p>}
+        {!loading && !error && (
+          <div>
+            <div className={styles.statsGrid}>
+              <div className={styles.statBox}>
+                <div className={styles.statValue}>{todoStats.total}</div>
+                <div className={styles.statLabel}>Total</div>
+              </div>
+              <div className={styles.statBox}>
+                <div className={styles.statValue}>{todoStats.completed}</div>
+                <div className={styles.statLabel}>Completed</div>
+              </div>
+              <div className={styles.statBox}>
+                <div className={styles.statValue}>{todoStats.active}</div>
+                <div className={styles.statLabel}>Active</div>
+              </div>
+            </div>
+            {todoStats.total > 0 && (
+              <div>
+                <p>Completion: {completionPercentage}%</p>
+                <div className={styles.progressTrack}>
+                  <div
+                    className={styles.progressFill}
+                    style={{ width: `${completionPercentage}%` }}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

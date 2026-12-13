@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import Navigation from './Navigation.jsx';
+import styles from './Header.module.css';
 
 function Header() {
   const { isAuthenticated, logout } = useAuth();
@@ -14,11 +15,15 @@ function Header() {
   }
 
   return (
-    <div>
-      <h1>Suburwa's Todo List</h1>
+    <header className={styles.header}>
+      <h1 className={styles.title}>Suburwa's Todo List</h1>
       <Navigation />
-      {isAuthenticated && <button onClick={handleLogout}>Log Off</button>}
-    </div>
+      {isAuthenticated && (
+        <button className={styles.logoutButton} onClick={handleLogout}>
+          Log Off
+        </button>
+      )}
+    </header>
   );
 }
 
