@@ -3,7 +3,7 @@ import TextInputWithLabel from '../../../shared/TextInputWithLabel.jsx';
 import { isValidTodoTitle } from '../../../utils/todoValidation';
 import styles from './TodoListItem.module.css';
 
-function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
+function TodoListItem({ todo, onCompleteTodo, onUpdateTodo, onDeleteTodo }) {
   const [isEditing, setIsEditing] = useState(false);
   const [workingTitle, setWorkingTitle] = useState(todo.title);
 
@@ -21,6 +21,12 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
     event.preventDefault();
     onUpdateTodo({ ...todo, title: workingTitle });
     setIsEditing(false);
+  }
+
+  function handleDelete() {
+    if (window.confirm(`Delete "${todo.title}"?`)) {
+      onDeleteTodo(todo.id);
+    }
   }
 
   return (
@@ -49,6 +55,14 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
             >
               {todo.title}
             </span>
+            <button
+              className={`${styles.button} ${styles.deleteButton}`}
+              type="button"
+              onClick={handleDelete}
+              aria-label={`Delete "${todo.title}"`}
+            >
+              Delete
+            </button>
           </>
         )}
         {isEditing && (

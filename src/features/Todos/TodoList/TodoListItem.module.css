@@ -64,3 +64,12 @@
     background-color: var(--color-primary-hover);
     color: white;
   }
+
+  .deleteButton {
+    background-color: var(--color-danger);
+    color: white;
+  }
+  
+  .deleteButton:hover {
+    background-color: var(--color-danger-hover);
+  }
