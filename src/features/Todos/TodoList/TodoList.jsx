@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import TodoListItem from './TodoListItem.jsx';
 import styles from './TodoList.module.css';
 
-function TodoList({ todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter }) {
+function TodoList({ todoList, onCompleteTodo, onUpdateTodo, onDeleteTodo, dataVersion, statusFilter }) {
   const filteredTodoList = useMemo(() => {
     let filteredTodos;
     switch (statusFilter) {
@@ -46,6 +46,7 @@ function TodoList({ todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusF
           todo={todo}
           onCompleteTodo={onCompleteTodo}
           onUpdateTodo={onUpdateTodo}
+          onDeleteTodo={onDeleteTodo}
         />
       ))}
     </ul>

@@ -191,6 +191,33 @@ function TodosPage() {
     }
   }
 
+  async function deleteTodo(id) {
+    const originalTodo = todoList.find((todo) => todo.id === id);
+    const originalIndex = todoList.findIndex((todo) => todo.id === id);
+  
+    dispatch({ type: TODO_ACTIONS.DELETE_TODO_START, payload: { id } });
+  
+    try {
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: 'DELETE',
+        headers: {
+          'X-CSRF-TOKEN': token,
+        },
+        credentials: 'include',
+      });
+  
+      if (!response.ok) {
+        throw new Error('Failed to delete todo');
+      }
+      dispatch({ type: TODO_ACTIONS.DELETE_TODO_SUCCESS });
+    } catch (err) {
+      dispatch({
+        type: TODO_ACTIONS.DELETE_TODO_ERROR,
+        payload: { originalTodo, originalIndex, message: err.message },
+      });
+    }
+  }
+
   function resetFilters() {
     dispatch({ type: TODO_ACTIONS.RESET_FILTERS });
     const nextParams = new URLSearchParams(searchParams);
@@ -245,18 +272,22 @@ function TodosPage() {
               payload: { sortBy, sortDirection: newSortDirection },
             })
           }
+
+          
         />
         <StatusFilter />
         <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange} />
       </div>
       <TodoForm onAddTodo={addTodo} />
       <TodoList
-        todoList={todoList}
-        onCompleteTodo={completeTodo}
-        onUpdateTodo={updateTodo}
-        dataVersion={dataVersion}
-        statusFilter={statusFilter}
-      />
+       todoList={todoList}
+       onCompleteTodo={completeTodo}
+       onUpdateTodo={updateTodo}
+       onDeleteTodo={deleteTodo}
+       dataVersion={dataVersion}
+       statusFilter={statusFilter}
+     />
+     
       <div className={styles.pagination}>
         <button
           type="button"
